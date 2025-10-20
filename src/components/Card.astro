@@ -1,0 +1,86 @@
+---
+export interface Props {
+	title: string;
+	body: string;
+	image: string;
+	href: string;
+}
+
+const { title, body, image, href } = Astro.props;
+---
+
+<div id="container">
+	<div class="box link-card">
+		<a href={href} class="link-card-link">
+			{image && (
+				<img src={image} alt={title} class="link-card-image" />
+			)}
+			<div class="link-card-content">
+				<h2 class="link-card-title">{title}</h2>
+				<p class="link-card-body">{body}</p>
+			</div>
+		</a>
+</div>
+
+<style>
+	#container {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		padding: 20px;
+	}
+
+	.link-card {
+		display: flex;
+		flex-direction: column;
+		border: 2px solid #e0e0e0;
+		border-radius: 12px;
+		overflow: hidden;
+		text-decoration: none;
+		color: inherit;
+		max-width: 600px;
+		transition: transform 0.3s ease, box-shadow 0.3s ease;
+	}
+
+	.link-card:hover {
+		transform: translateY(-5px);
+		box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+	}
+
+	.link-card-image {
+		width: 100%;
+		height: 200px;
+		object-fit: cover;
+		transition: transform 0.3s ease;
+	}
+
+	.link-card-image:hover {
+		transform: scale(1.05);
+	}
+
+	.link-card-content {
+		padding: 24px;
+	}
+
+	.link-card-title {
+		font-size: 32px;
+		margin: 0 0 12px;
+		color: #2c3e50;
+		text-decoration: none;
+		transition: color 0.3s ease;
+	}
+
+	.link-card-title:hover {
+		color: #3498db;
+	}
+
+	.link-card-body {
+		font-size: 18px;
+		color: #34495e;
+		line-height: 1.8;
+	}
+
+	a {
+		text-decoration: none;
+	}
+</style>
